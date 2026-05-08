@@ -1,0 +1,80 @@
+{
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ],
+  "hosting": [
+    {
+      "site": "slimfitnessmember",
+      "public": "public_member",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**/flutter_service_worker.js",
+          "headers": [
+            {"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}
+          ]
+        },
+        {
+          "source": "/**",
+          "headers": [
+            {"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"},
+            {"key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups"}
+          ]
+        }
+      ]
+    },
+    {
+      "site": "slimfitnessadmin",
+      "public": "public_admin",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**/flutter_service_worker.js",
+          "headers": [
+            {"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}
+          ]
+        },
+        {
+          "source": "/**",
+          "headers": [
+            {"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"},
+            {"key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups"}
+          ]
+        }
+      ]
+    }
+  ]
+}

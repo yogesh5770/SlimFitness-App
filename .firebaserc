@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "slimfit-5d2f6"
+  },
+  "targets": {
+    "slimfit-5d2f6": {
+      "hosting": {
+        "admin": [
+          "slimfitnessadmin"
+        ],
+        "member": [
+          "slimfitnessmember"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

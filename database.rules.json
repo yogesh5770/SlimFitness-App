@@ -1,0 +1,94 @@
+{
+  "rules": {
+    "users": {
+        ".read": "auth != null",
+        "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+        }
+    },
+    
+    "device_sessions": {
+      ".read": "auth != null",
+      "$deviceId": {
+          ".write": "auth != null"
+      }
+    },
+
+    "diet_logs": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      }
+    },
+
+    "weight_logs": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      }
+    },
+
+    "ai_chat": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      }
+    },
+
+    "assigned_workouts": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      }
+    },
+
+    "workouts": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+    },
+
+    "group_chat": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+
+    "config": {
+      ".read": "auth != null",
+      "keys": {
+        // API Keys are protected - only Admin can edit
+        ".write": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      },
+      "usage": {
+        // Usage counter must be writeable by members to track AI requests
+        ".write": "auth != null"
+      }
+    },
+
+    "gym_library": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+    },
+
+    "custom_foods": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+    },
+    
+    "feedback": {
+       ".read": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+       ".write": "auth != null"
+    },
+
+    "push_tokens": {
+      ".read": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      }
+    },
+
+    "diet_templates": {
+      ".read": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".write": "auth != null && (auth.token.email === 'slimfitness@gmail.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+    }
+  }
+}
